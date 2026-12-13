@@ -213,3 +213,9 @@
     position: fixed;
   }
 }
+
+/* 加入 IP：取代單機版用不到的帳號密碼分頁 */
+.sp-tabs [data-sp-tab="login"], .sp-tabs [data-sp-tab="register"] { display: none; }
+#splash:has(.sp-tabs [data-sp-tab="ip"].active) .sp-soon { display: none; }
+.sp-ip-show { display: flex; align-items: center; gap: 6px; font-size: var(--fs-md); font-weight: 700; color: var(--ro-muted); }
+#sp-ip-ok[hidden], #sp-ip-reset[hidden] { display: none; }

@@ -4,7 +4,8 @@ import {consumePartyInvitation,partyInvitationURL} from "./standalone-party-invi
 
 const escape = value => String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
-const loadPartyConfig=configLoader=>configLoader?configLoader():fetch(new URL("./standalone-party-config.json",import.meta.url)).then(r=>r.json());
+// ?plaza=1 只有噴泉廣場組隊會帶：加入 IP（網頁房主／外部房主）只作用在廣場，南門永遠走原本的設定。
+const loadPartyConfig=(configLoader,plaza=false)=>configLoader?configLoader():fetch(new URL(plaza?"./standalone-party-config.json?plaza=1":"./standalone-party-config.json",import.meta.url)).then(r=>r.json());
 
 // The central plaza asks this on entry: a party battle this tab dropped out of
 // (a reload, a lost connection) that the south gate can still take it back to.
@@ -16,12 +17,13 @@ export async function waitingStandalonePartyBattle(name,{configLoader=null}={}) 
 }
 
 // Extends the native NPC dialog and town action row; no second window system.
-export async function mountStandaloneParty({actions,profile,showDialog,hideDialog,dialogRoot,optionsRoot,canStart,onStart,onError=()=>{},interactionBlocked=()=>false,configLoader,describeTrip=null,stageName=null,chooseTrip=null,pendingRun=()=>null,abandonRun=null,onChange=()=>{},resume=null}) {
+export async function mountStandaloneParty({actions,profile,showDialog,hideDialog,dialogRoot,optionsRoot,canStart,onStart,onError=()=>{},interactionBlocked=()=>false,configLoader,describeTrip=null,stageName=null,chooseTrip=null,pendingRun=()=>null,abandonRun=null,onChange=()=>{},resume=null,plaza=false}) {
   let config;
-  try {config=await loadPartyConfig(configLoader);}
+  try {config=await loadPartyConfig(configLoader,plaza);}
   catch{resume?.close();return null;}
   if(config?.enabled!==true){resume?.close();return null;}
   try{partyServerURL(config.serverUrl);}catch{resume?.close();return null;}
+  const home=plaza?"廣場":"南門";
   let client=null,room=null,opened=false,destroyed=false,starting=false,busy=false,code="",error="",connection="connecting",invited=false,notice="",more=false,focusMore=false,confirming=false;
   const button=document.createElement("button");button.id="town-party";button.type="button";button.className="ro-btn";button.textContent="組隊";
   actions.insertBefore(button,actions.querySelector("#town-exit"));
@@ -149,7 +151,7 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
   }
   async function shareInvitation(){
     if(!room)return;
-    const url=partyInvitationURL(document.baseURI,room.code);
+    const url=partyInvitationURL(document.baseURI,room.code,plaza);
     try {
       if(navigator.share){await navigator.share({title:"RO Survivors 組隊邀請",text:`一起前往${tripName(room.trip)}！`,url});notice="邀請已分享，等待隊友加入。";}
       else {await navigator.clipboard.writeText(url);notice="邀請連結已複製，貼給隊友即可。";}
@@ -167,8 +169,8 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
     if(!room){
       // Direct invitations in the south gate are the main path; the room code is a folded fallback.
       const codeField=`<label for="party-room-code">${invited?"受邀隊伍":"房號"}</label><input id="party-room-code" class="ro-input" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${escape(code)}">`;
-      html=`<div class="standalone-party"><p>${invited?"已收到隊伍邀請。使用目前選擇的角色，確認後加入隊伍。":"點南門玩家即可邀請組隊，由隊長選擇地圖與難度。"}</p>${invited?codeField:""}<p class="party-note">各自使用自己的角色；掉落裝備、卡片與寵物蛋每人各一份，結算後存入本機。</p>${run?pendingBox(run):""}${notice?`<p class="party-note" role="status">${escape(notice)}</p>`:""}${invited?"":`<details class="party-more"${more?" open":""}><summary>其他加入方式</summary><div class="party-more-body">${codeField}<p class="party-note">朋友給你房號時，輸入後按「用房號加入」。</p></div></details>`}${busy?'<p role="status">正在加入隊伍…</p>':""}${error?`<p class="error" role="alert">${escape(error)}</p>`:""}</div>`;
-      buttons=[...(invited?[{label:"接受邀請並加入",primary:true,key:"join",row:"main",run:()=>enter(true)},{label:"自行建立隊伍",key:"create",row:"main",run:()=>enter(false)}]:[{label:"建立隊伍",primary:true,key:"create",row:"main",run:()=>enter(false)},...more?[{label:"用房號加入",key:"join",row:"main",run:()=>enter(true)}]:[]]),{label:"返回南門",key:"close",row:"quiet",run:closeDialog}];
+      html=`<div class="standalone-party"><p>${invited?"已收到隊伍邀請。使用目前選擇的角色，確認後加入隊伍。":(plaza?"建立隊伍後，把邀請連結或房號傳給朋友（可直接貼在廣場聊天）。":"點南門玩家即可邀請組隊，由隊長選擇地圖與難度。")}</p>${invited?codeField:""}<p class="party-note">各自使用自己的角色；掉落裝備、卡片與寵物蛋每人各一份，結算後存入本機。</p>${run?pendingBox(run):""}${notice?`<p class="party-note" role="status">${escape(notice)}</p>`:""}${invited?"":`<details class="party-more"${more?" open":""}><summary>其他加入方式</summary><div class="party-more-body">${codeField}<p class="party-note">朋友給你房號時，輸入後按「用房號加入」。</p></div></details>`}${busy?'<p role="status">正在加入隊伍…</p>':""}${error?`<p class="error" role="alert">${escape(error)}</p>`:""}</div>`;
+      buttons=[...(invited?[{label:"接受邀請並加入",primary:true,key:"join",row:"main",run:()=>enter(true)},{label:"自行建立隊伍",key:"create",row:"main",run:()=>enter(false)}]:[{label:"建立隊伍",primary:true,key:"create",row:"main",run:()=>enter(false)},...more?[{label:"用房號加入",key:"join",row:"main",run:()=>enter(true)}]:[]]),{label:`返回${home}`,key:"close",row:"quiet",run:closeDialog}];
     }else{
       const me=room.members.find(member=>member.mid===client?.me),leader=room.leader===client?.me;
       const blocked=canStart(room.trip),ready=room.members.length>=2&&room.members.every(member=>member.online&&member.ready);
@@ -177,13 +179,13 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
         return member?`<li><strong>${escape(member.name)}${member.mid===room.leader?' <small>隊長</small>':""}</strong><span>${!member.online?"重新連線中":member.ready?"已準備":"尚未準備"}</span></li>`:'<li class="party-empty"><span>等待隊員加入</span></li>';
       }).join("");
       const full=room.members.length>=PARTY_LIMIT;
-      html=`<div class="standalone-party">${full?"":'<p class="party-note">點南門玩家即可邀請入隊。</p>'}<div class="party-trip"><div class="party-trip-text">${tripSummary(room.trip)}</div>${chooseTrip&&!leader?'<p class="party-note">由隊長選擇地圖與難度。</p>':""}</div><ul class="party-members">${rows}</ul><p class="party-note" role="status">${notice|| (connection!=="online"?"戰鬥連線中斷，正在重連…":room.phase==="lobby"?"全員準備後，由隊長出發。":"隊伍正在戰鬥中，結束後可以一起再出發。")}</p>${run?pendingBox(run):blocked?`<p class="error">${escape(blocked)}</p>`:""}${error?`<p class="error" role="alert">${escape(error)}</p>`:""}<details class="party-more"${more?" open":""}><summary>其他加入方式</summary><div class="party-more-body"><label for="party-invite-link">邀請連結</label><input id="party-invite-link" class="ro-input" value="${escape(partyInvitationURL(document.baseURI,room.code))}" readonly><p class="party-note">不在南門的朋友開啟連結，選好自己的角色後就會加入。</p><label for="party-current-code">房號</label><input id="party-current-code" class="ro-input" value="${escape(room.code)}" readonly></div></details></div>`;
+      html=`<div class="standalone-party">${full?"":(plaza?'<p class="party-note">把邀請連結或房號傳給朋友即可入隊。</p>':'<p class="party-note">點南門玩家即可邀請入隊。</p>')}<div class="party-trip"><div class="party-trip-text">${tripSummary(room.trip)}</div>${chooseTrip&&!leader?'<p class="party-note">由隊長選擇地圖與難度。</p>':""}</div><ul class="party-members">${rows}</ul><p class="party-note" role="status">${notice|| (connection!=="online"?"戰鬥連線中斷，正在重連…":room.phase==="lobby"?"全員準備後，由隊長出發。":"隊伍正在戰鬥中，結束後可以一起再出發。")}</p>${run?pendingBox(run):blocked?`<p class="error">${escape(blocked)}</p>`:""}${error?`<p class="error" role="alert">${escape(error)}</p>`:""}<details class="party-more"${more?" open":""}><summary>其他加入方式</summary><div class="party-more-body"><label for="party-invite-link">邀請連結</label><input id="party-invite-link" class="ro-input" value="${escape(partyInvitationURL(document.baseURI,room.code,plaza))}" readonly><p class="party-note">${plaza?"朋友開啟連結，選好自己的角色並進入噴泉廣場後就會加入。":"不在南門的朋友開啟連結，選好自己的角色後就會加入。"}</p><label for="party-current-code">房號</label><input id="party-current-code" class="ro-input" value="${escape(room.code)}" readonly></div></details></div>`;
       buttons=[{label:me?.ready?"取消準備":"準備",primary:!me?.ready,key:"ready",row:"main",disabled:connection!=="online"||!!blocked,
         run:toggleReady},
         {label:navigator.share?"分享邀請連結":"複製邀請連結",key:"share",row:"sub",run:()=>void shareInvitation()},
         ...leader&&chooseTrip?[{label:"選擇地圖",key:"trip",row:"sub",disabled:connection!=="online",run:pickTrip}]:[],
         ...leader?[{label:"出發",primary:true,key:"start",row:"main",disabled:!ready||connection!=="online",run:()=>client.start()}]:[],
-        {label:"離開隊伍",key:"leave",row:"quiet",run:leaveParty},{label:"返回南門",key:"close",row:"quiet",run:closeDialog}];
+        {label:"離開隊伍",key:"leave",row:"quiet",run:leaveParty},{label:`返回${home}`,key:"close",row:"quiet",run:closeDialog}];
     }
     showDialog("組隊",html,buttons);
     const input=dialogRoot()?.querySelector("#party-room-code");
@@ -218,6 +220,12 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
     get busy(){return busy||starting||destroyed||interactionBlocked();},
     open(){if(destroyed)return;opened=true;render();},
     toggleReady,
+    // 廣場 NPC（遠征隊長等）選好地圖與難度後，由隊長更新隊伍的行程並顯示組隊視窗。
+    setTrip(trip){
+      if(!client||!room||room.phase!=="lobby"||room.leader!==client.me||busy||starting||destroyed)return false;
+      if(client.setTrip(trip)){notice="已更新地圖與難度，請所有隊員重新準備。";error="";opened=true;render();return true;}
+      error="目前無法更改地圖，請確認戰鬥連線後再試。";opened=true;render();return false;
+    },
     // The party window's 退出: leaves and, if the menu is open, shows it without a party.
     quit(){if(busy||starting||destroyed||!client)return false;leaveParty();return true;},
     hide(){opened=false;},

@@ -23,13 +23,13 @@
     <title>RO Survivors⁠​​‌​​‌​​​‌​​‌‌‌‌‌​‌​‌​‌‌‌‌​‌‌‌‌‌⁠ · Free Ragnarok Online–inspired survivors game in your browser</title>
     <!-- vista previa al compartir el enlace (Reddit, Discord, X...): URLs absolutas al dominio final -->
     <meta name="description" content="RO Survivors: a free, unofficial Ragnarok Online–inspired survivors game. Play in your browser, no sign-up: pick a job, survive the hordes and meet other players in Prontera." />
-    <link rel="canonical" href="https://ro-survivors.com/" />
+    <link rel="canonical" href="https://94baqi.github.io/survivors-test/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RO Survivors" />
-    <meta property="og:url" content="https://ro-survivors.com/" />
+    <meta property="og:url" content="https://94baqi.github.io/survivors-test/" />
     <meta property="og:title" content="RO Survivors" />
     <meta property="og:description" content="A free Ragnarok Online–inspired survivors game in your browser. No sign-up, no ads." />
-    <meta property="og:image" content="https://ro-survivors.com/splash/og.jpg" />
+    <meta property="og:image" content="https://94baqi.github.io/survivors-test/splash/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -781,6 +781,7 @@
             <button role="tab" data-sp-tab="guest" class="active">Invitado</button>
             <button role="tab" data-sp-tab="login">Entrar</button>
             <button role="tab" data-sp-tab="register">Crear cuenta</button>
+            <button role="tab" data-sp-tab="ip" lang="zh-Hant">加入 IP</button>
           </div>
           <!-- invitado: la partida vive en este navegador, como hasta ahora -->
           <div class="sp-pane" data-sp-pane="guest">
@@ -803,6 +804,19 @@
               <button class="ro-btn primary sp-submit" type="submit">Entrar</button>
             </fieldset>
             <button class="sp-link" type="button" id="sp-forgot">¿Has olvidado la contraseña?</button>
+          </form>
+          <!-- 加入 IP：房主架設服務，玩家在這裡輸入位址後，訪客進噴泉廣場即可連線一起玩 -->
+          <form class="sp-pane hidden" data-sp-pane="ip" id="sp-ip-form" lang="zh-Hant" autocomplete="off">
+            <fieldset class="sp-form">
+              <small class="sp-note">貼上房主提供的位址，連線後以訪客進入噴泉廣場就能和朋友一起玩。</small>
+              <label class="sp-field">進階：外部房主位址（有人架設服務才需要） <input id="sp-ip-address" name="ro-party-host" type="password" autocomplete="off" spellcheck="false" maxlength="200" /></label>
+              <label class="sp-ip-show"><input type="checkbox" id="sp-ip-show" /> 顯示位址</label>
+              <div class="sp-error" id="sp-ip-error" aria-live="polite"></div>
+              <div class="sp-ok" id="sp-ip-ok" hidden></div>
+              <button class="ro-btn primary sp-submit" type="submit">連線</button>
+              <button class="sp-link" type="button" id="sp-ip-reset" hidden>改回預設伺服器</button>
+              <small class="sp-note">連線後回到第一個分頁按 Play!，以訪客進入噴泉廣場。</small>
+            </fieldset>
           </form>
           <!-- contraseña olvidada (no es una pestaña: se llega desde Entrar): usuario + las 5 preguntas de seguridad -->
           <div class="sp-pane hidden" data-sp-pane="recover">
