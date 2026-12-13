@@ -3,7 +3,7 @@
 RO Survivors 是一款受《Ragnarok Online》啟發的生存動作遊戲。選擇職業、迎戰一波波怪物，並在升級時挑選技能。這個版本可直接在瀏覽器用訪客模式單機遊玩，免安裝、免註冊。
 此版本主打每個人可自架網站，存檔可自由匯入匯出帶著走，不怕關服。
 
-TEST 
+TEST https://94baqi.github.io/TEST/
 
 **[分支94baqi開始遊戲] (https://94baqi.github.io/94saqi-survivors-github-page/)**
 
