@@ -1,0 +1,31 @@
+name: Sync from official
+
+# 手動執行：把這個測試 repo 更新成跟正式版 repo 一樣。.github 資料夾不動。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-from-official
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - name: Update from the official repository
+        run: node scripts/sync-from-official.mjs
