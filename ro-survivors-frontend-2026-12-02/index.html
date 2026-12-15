@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" translate="no" data-game-mode="standalone">
+<html lang="en" translate="no" data-game-mode="standalone" data-pvp-fair-ui="false">
   <head>
     <meta charset="UTF-8" />
     <!-- el juego trae su propio inglés: el traductor del navegador rompía textos («+1 VIT» salía como «+1 years») -->
@@ -23,17 +23,17 @@
     <title>RO Survivors⁠​​‌​​‌​​​‌​​‌‌‌‌‌​‌​‌​‌‌‌‌​‌‌‌‌‌⁠ · Free Ragnarok Online–inspired survivors game in your browser</title>
     <!-- vista previa al compartir el enlace (Reddit, Discord, X...): URLs absolutas al dominio final -->
     <meta name="description" content="RO Survivors: a free, unofficial Ragnarok Online–inspired survivors game. Play in your browser, no sign-up: pick a job, survive the hordes and meet other players in Prontera." />
-    <link rel="canonical" href="https://94baqi.github.io/survivors-test/" />
+    <link rel="canonical" href="https://ro-survivors.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RO Survivors" />
-    <meta property="og:url" content="https://94baqi.github.io/survivors-test/" />
+    <meta property="og:url" content="https://ro-survivors.com/" />
     <meta property="og:title" content="RO Survivors" />
     <meta property="og:description" content="A free Ragnarok Online–inspired survivors game in your browser. No sign-up, no ads." />
-    <meta property="og:image" content="https://94baqi.github.io/survivors-test/splash/og.jpg" />
+    <meta property="og:image" content="https://ro-survivors.com/splash/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script src="./ench-mod.js"></script>
+     <script src="./p2p-mod.js"></script>
 
     <script type="module" crossorigin src="./build/main-B5fPZH1M.js"></script>
     <link rel="modulepreload" crossorigin href="./build/soul_linker-JI7_ZzFw.js">
@@ -42,10 +42,95 @@
     <link rel="modulepreload" crossorigin href="./build/getPo2TextureFromSource-BiHw05bk.js">
     <link rel="stylesheet" crossorigin href="./build/main-hOcO6pzu.css">
     <link rel="stylesheet" href="./standalone-content.css">
+    <link rel="stylesheet" href="./save-transfer.css">
     <link rel="stylesheet" href="./standalone-splash.css">
     <link rel="stylesheet" href="./standalone-town.css">
   <link rel="stylesheet" href="./standalone-town-rooms.css">
     <link rel="stylesheet" href="./standalone-party.css">
+    <link data-startup-module rel="modulepreload" crossorigin href="./extensions/builtins.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./extensions/gear.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./extensions/index.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./extensions/registry.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./save-code-ui.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./save-code.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./save-history.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./save-transfer.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-advanced-outfits.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-advanced-progression.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-advanced-skill-names.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-advanced-skills.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-ant-hell.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-asset-timeout.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-audio.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-awakening.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-battle-controls.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-biolab-aura.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-biolab-story.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-biolab.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-boss-fury.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-boss-summons.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-card-triggers.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-character-previews.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-chat-keyboard.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-clock-tower-cards.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-clock-tower.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-collision.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-content.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-duel-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-duel.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-entry-media.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-falcon.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-gear-score.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-geffen-dungeon.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-glast-heim-story.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-glast-heim.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-item-pages.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-jeweler.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-labyrinth.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-map-assets.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-mirror-image.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-news.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-orc-village.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-parade.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-chat.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-client.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-combat.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-healing.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-invite.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-loot-feed.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-picker-taps.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-party-ui.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-presets.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-balance.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-build-access.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-build-ui.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-builds.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-character.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-chests.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pvp.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pyramid-player.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pyramid-status.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-pyramid.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-skill-jewels.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-stage-state.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-startup-assets.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-stealth.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-time-stop.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-tower-runtime.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-tower.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-town-chat-feed.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-town-chat-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-town-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-town-pvp-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-town-quick-party.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-weapon-drops.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-world-boss-protocol.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./standalone-world-boss.js" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-88ed85eece963d6d.bin" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-c069968e1c920cc1.bin" />
+    <link data-startup-pack rel="preload" as="fetch" fetchpriority="low" crossorigin href="./assets/packs/startup-a595971c12e310be.bin" />
   </head>
   <body>
     <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
@@ -102,7 +187,7 @@
 
     <div id="lobby-ui" class="hidden">
       <div id="lobby-labels"></div>
-      <div id="lobby-place"><b>Prontera</b><small>Plaza de la fuente</small><small id="lobby-online"></small><button class="ro-btn small" id="lobby-quick" type="button" lang="zh-Hant" hidden>快速組隊</button></div>
+      <div id="lobby-place"><b>Prontera</b><small>Plaza de la fuente</small><small id="lobby-online"></small><button class="ro-btn small" id="lobby-quick" type="button" lang="zh-Hant" hidden>快速組隊</button><button class="ro-btn small" id="lobby-pvp-build" type="button" lang="zh-Hant">PVP 配置</button></div>
       <div id="lobby-actions">
         <button class="ro-btn" id="lobby-town" type="button" lang="zh-Hant">南門組隊聊天</button>
         <button class="ro-btn" id="lobby-friends">Amigos <span id="lobby-friends-on" class="fr-badge on hidden"></span><span id="lobby-friends-n" class="fr-badge hidden"></span></button>
@@ -226,10 +311,18 @@
     <div id="charselect" class="overlay menu hidden">
       <div class="brand"><div class="brand-name"><span>RO</span><b>Survivors</b></div><small>Un survivors inspirado en Ragnarok Online</small></div>
       <div class="ro-window select-window">
-        <div class="ro-title">Selección de personaje</div>
+        <div class="ro-title">
+          <span>Selección de personaje</span>
+          <div id="save-code-actions" class="hidden">
+            <button class="ro-btn small" type="button" id="save-copy-code">Copy save code</button>
+            <button class="ro-btn small" type="button" id="save-paste-code">Paste save code</button>
+          </div>
+        </div>
         <div id="save-transfer-actions" class="hidden">
           <button class="ro-btn small" type="button" id="save-export">Export save</button>
           <button class="ro-btn small" type="button" id="save-import">Import save</button>
+          <button class="ro-btn small" type="button" id="save-history">Save history</button>
+          <button class="ro-btn small" type="button" id="btn-pvp-build" lang="zh-Hant" disabled>PVP 配置</button>
           <input type="file" id="save-import-file" accept=".json,application/json" hidden>
         </div>
         <div class="ro-body">
@@ -243,6 +336,7 @@
             <button class="ro-btn" id="btn-options">⚙ Opciones</button>
             <span class="spacer"></span>
             <button class="ro-btn" id="btn-create">Crear</button>
+            <button class="ro-btn hidden" id="btn-vendor" type="button" disabled></button>
             <button class="ro-btn" id="btn-town" type="button" lang="zh-Hant" disabled>南門組隊聊天</button>
             <button class="ro-btn primary" id="btn-play">Jugar</button>
           </div>
@@ -444,6 +538,7 @@
         <!-- a los campos se sale desde el capitán de expediciones del lobby -->
         <div class="btn-row pad cp-foot">
           <button class="ro-btn" id="cp-back">Cambiar personaje</button>
+          <button class="ro-btn" id="cp-pvp-build" type="button" lang="zh-Hant">PVP 配置</button>
         </div>
       </div>
       <div id="cp-sock" class="sock-overlay hidden">
@@ -727,6 +822,7 @@
         <div class="ro-body center">
           <button class="ro-btn" id="btn-resume">Continuar</button>
           <button class="ro-btn" id="btn-pause-options">Opciones</button>
+          <button class="ro-btn" id="pause-pvp-build" type="button" lang="zh-Hant">PVP 配置</button>
           <button class="ro-btn" id="btn-quit">Salir al menú</button>
           <button class="ro-btn hidden" id="btn-endrun">Terminar la partida</button>
         </div>
@@ -783,7 +879,6 @@
             <button role="tab" data-sp-tab="guest" class="active">Invitado</button>
             <button role="tab" data-sp-tab="login">Entrar</button>
             <button role="tab" data-sp-tab="register">Crear cuenta</button>
-            <button role="tab" data-sp-tab="ip" lang="zh-Hant">加入 IP</button>
           </div>
           <!-- invitado: la partida vive en este navegador, como hasta ahora -->
           <div class="sp-pane" data-sp-pane="guest">
@@ -806,19 +901,6 @@
               <button class="ro-btn primary sp-submit" type="submit">Entrar</button>
             </fieldset>
             <button class="sp-link" type="button" id="sp-forgot">¿Has olvidado la contraseña?</button>
-          </form>
-          <!-- 加入 IP：房主架設服務，玩家在這裡輸入位址後，訪客進噴泉廣場即可連線一起玩 -->
-          <form class="sp-pane hidden" data-sp-pane="ip" id="sp-ip-form" lang="zh-Hant" autocomplete="off">
-            <fieldset class="sp-form">
-              <small class="sp-note">貼上房主提供的位址，連線後以訪客進入噴泉廣場就能和朋友一起玩。</small>
-              <label class="sp-field">進階：外部房主位址（有人架設服務才需要） <input id="sp-ip-address" name="ro-party-host" type="password" autocomplete="off" spellcheck="false" maxlength="200" /></label>
-              <label class="sp-ip-show"><input type="checkbox" id="sp-ip-show" /> 顯示位址</label>
-              <div class="sp-error" id="sp-ip-error" aria-live="polite"></div>
-              <div class="sp-ok" id="sp-ip-ok" hidden></div>
-              <button class="ro-btn primary sp-submit" type="submit">連線</button>
-              <button class="sp-link" type="button" id="sp-ip-reset" hidden>改回預設伺服器</button>
-              <small class="sp-note">連線後回到第一個分頁按 Play!，以訪客進入噴泉廣場。</small>
-            </fieldset>
           </form>
           <!-- contraseña olvidada (no es una pestaña: se llega desde Entrar): usuario + las 5 preguntas de seguridad -->
           <div class="sp-pane hidden" data-sp-pane="recover">
@@ -903,11 +985,8 @@
       </div>
     </div>
 
-    <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div></div>
+    <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div><button type="button" class="ro-btn" id="pvp-opening-config" lang="zh-Hant">PVP 開場配置</button></div>
 
     <!--/email_off-->
-    
-    <script src="./save-code-mod.js" defer></script>
-
   </body>
 </html>
