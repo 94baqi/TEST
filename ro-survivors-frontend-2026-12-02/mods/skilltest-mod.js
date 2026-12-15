@@ -132,7 +132,7 @@
       // 無經驗、無升級、無寶箱、無事件怪
       var set = function (k, v) { try { W[k] = v; } catch (e) {} }, nop = function () {};
       set("gainExp", nop); set("localStageLoot", false); set("tryOpenChest", nop); set("syncSkillDeity", nop);
-      set("openingDue", false); set("eliteEvery", 1e9); set("hordeEvery", 1e9); set("nextEliteAt", 1e9); set("nextHordeAt", 1e9);
+      set("openingDue", false); set("eliteEvery", 1e9); set("hordeEvery", 1e9); set("nextEliteAt", 1e9); set("nextHordeAt", 1e9); set("horde", nop); set("openingWave", function () { return 0; });
       var sp0 = W.spawnEnemy.bind(W);
       W.spawnEnemy = function () { var u = sp0.apply(null, arguments); if (u && !(u.def && u.def.boss)) { u.maxHp = u.hp = HP; u.damage = 0; u.elite = false; } return u; };
       // 只留測試技能
